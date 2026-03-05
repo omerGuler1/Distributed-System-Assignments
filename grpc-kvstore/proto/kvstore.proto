@@ -1,0 +1,41 @@
+syntax = "proto3";
+
+package kvstore;
+
+option go_package = "assign2/proto";
+
+// KeyValue message for storing key-value pairs
+message KeyValue {
+  string key = 1;
+  string value = 2;
+}
+
+// Key message for Get requests
+message Key {
+  string key = 1;
+}
+
+// Value message for Get responses
+message Value {
+  string value = 1;
+}
+
+// Ack message for acknowledgment
+message Ack {
+  bool success = 1;
+}
+
+// Empty message for List request
+message Empty {}
+
+// KVStore service definition
+service KVStore {
+  // Client-facing operations
+  rpc Put(KeyValue) returns (Ack);
+  rpc Get(Key) returns (Value);
+  rpc List(Empty) returns (stream KeyValue);
+  
+  // Inter-node replication
+  rpc Replicate(KeyValue) returns (Ack);
+}
+
